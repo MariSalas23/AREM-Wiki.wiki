@@ -12,6 +12,12 @@ El producto principal de la empresa es Macia, una solución que integra y consol
 
 Mostrar cómo opera la organización y qué procesos soportan los objetivos estratégicos.
 
+## Descripción
+
+La vista de negocio presenta una mirada estratégica y operativa del funcionamiento de Zajana S.A.S., enfocándose en los procesos que habilitan la propuesta de valor del producto Macia. Esta capa permite identificar cómo se articulan las áreas de la organización para transformar necesidades del mercado en soluciones concretas, garantizando el cumplimiento de objetivos como la integración de información financiera, la confiabilidad de los scores analíticos y la eficiencia en el desarrollo de soluciones tecnológicas.
+
+Para modelar estos procesos, se utiliza BPMN (Business Process Model and Notation), un lenguaje visual estandarizado que facilita la representación clara de las actividades, decisiones y roles involucrados en los procesos clave. BPMN permite capturar tanto el flujo de trabajo operativo como las responsabilidades asociadas, lo que resulta fundamental para identificar cuellos de botella, oportunidades de mejora y alineación entre negocio y tecnología.
+
 ## Diagramas
 
 ### BPMN de Procesos Clave
@@ -45,6 +51,12 @@ El proceso actual de migración de datos a Snowflake presentó una dependencia c
 ## Objetivo
 
 Describir qué datos son usados y cómo fluyen entre procesos y sistemas.
+
+## Descripción
+
+La capa de información describe los datos esenciales que sustentan la operación y el análisis de riesgos de Zajana S.A.S.. Esta vista permite comprender cómo la organización recolecta, organiza y utiliza la información para entregar valor a sus clientes mediante el producto Macia. Al integrar múltiples fuentes de datos, tanto estructuradas como no tradicionales, se garantiza una evaluación más precisa de individuos y empresas, facilitando decisiones crediticias informadas y segmentadas.
+
+Para representar esta estructura de datos, se utilizó un modelo Entidad-Relación (ERD) que identifica las entidades más relevantes (como clientes, productos, transacciones y empleadores), sus atributos clave y las relaciones entre ellas. Este modelo permite visualizar cómo fluye la información entre procesos y sistemas, qué datos son críticos para el cálculo de los diferentes scores analíticos y cómo se puede mejorar la integración, consistencia y trazabilidad de los datos en el ecosistema de Zajana.
 
 ## Diagrama
 
@@ -105,7 +117,6 @@ Mostrar qué sistemas existen, qué hacen y cómo se comunican.
 
 Los diagramas C1 y C2 permiten visualizar cómo la arquitectura propuesta responde a las necesidades del cliente, orientándose a generar eficiencias operativas y administrativas mediante la centralización de procesos clave. Por un lado, en el modelo C1 se destaca la conexión directa entre el Portal de operaciones, el CRM y la API de facturación, articulando la gestión de usuarios, clientes y contratos con la administración financiera. Por su parte, el modelo C2 incorpora componentes como el API Gateway, la base de datos relacional y el sistema de observabilidad, evidenciando una estandarización funcional que habilita trazabilidad, control centralizado y reducción de duplicidades, mejorando la coordinación entre áreas técnicas y de negocio.
 
-Esta arquitectura se construye bajo una serie de supuestos técnicos y normativos que garantizan su viabilidad y alineación con buenas prácticas. Se contempla el uso de autenticación vía OAuth2/OIDC con tokens JWT, trazabilidad distribuida mediante App Insights, y cumplimiento de estándares como ISO 27001 y Habeas Data cuando aplique. Se asume la disponibilidad y autorización de fuentes externas, así como la estabilidad de servicios provistos por SendGrid y Azure bajo SLA definidos. La seguridad se gestiona transversalmente con Sentinel y Defender, mientras que la gobernanza de datos se apoya en Purview. Además, se observa el uso de herramientas del ecosistema Microsoft que podrían centralizarse para optimizar costos. La arquitectura refleja también la participación de múltiples áreas en el funcionamiento del producto, subrayando la importancia de una alineación efectiva entre los equipos de producto y desarrollo.
 A continuación, se abordan en detalle los modelos C1 y C2, como parte del enfoque estructurado del modelo C4.
 
 ## Diagramas
@@ -113,16 +124,10 @@ A continuación, se abordan en detalle los modelos C1 y C2, como parte del enfoq
 El modelo C1 muestra cómo la plataforma articula a los distintos actores y sistemas que intervienen en su operación, reflejando una integración donde confluyen procesos operativos, tecnológicos y comerciales.
 
 En el núcleo se encuentra el Portal de Operaciones, que funciona como punto de control para la gestión de clientes, usuarios y contratos. Desde allí, el operador administra la plataforma, crea registros y supervisa la operación general, asegurando coherencia en las distintas interacciones.
-
 Por otro lado, el cliente accede al sistema mediante una página web que actúa como interfaz de usuario. Las consultas se canalizan a través de la API de Consulta Cliente, que redirige las solicitudes hacia la API de Respuesta, encargada de consolidar la información y generar los scores finales. Este flujo se complementa con la API de Fuentes, que integra datos externos para enriquecer los resultados y ofrecer una visión más completa y confiable.
-
-El modelo contempla tres sistemas externos fundamentales: las fuentes de información, que aportan datos esenciales para el cálculo de scores; el sistema de notificaciones, encargado de informar a los clientes sobre eventos relevantes; y la API de Facturación, que registra el consumo de consultas y se vincula con la gestión financiera. 
-
-Además, se integra Microsoft Dynamics 365 (CRM), que centraliza la relación con los clientes y garantiza la trazabilidad comercial de las interacciones.
+El modelo contempla tres sistemas externos fundamentales: las fuentes de información, que aportan datos esenciales para el cálculo de scores; el sistema de notificaciones, encargado de informar a los clientes sobre eventos relevantes; y la API de Facturación, que registra el consumo de consultas y se vincula con la gestión financiera. Además, se integra Microsoft Dynamics 365 (CRM), que centraliza la relación con los clientes y garantiza la trazabilidad comercial de las interacciones. Por último, de acuerdo al diagrama se puede decir que la API de Facturación se representa como único canal para registrar consumos y habilitar la gestión financiera, lo que la convierte en un potencial cuello de botella dentro del flujo de procesos críticos.
 
 ![C1](https://github.com/MariSalas23/AREM-Wiki/blob/main/c1.drawio.png?raw=true)
-
-El modelo C2 amplía la visión del C1 al mostrar cómo interactúan clientes, operadores y sistemas externos con los contenedores internos que soportan la operación, la lógica de negocio y el almacenamiento de datos, asegurando disponibilidad y seguridad. 
 
 En el nivel externo se incluyen el cliente, el operador (que gestiona la plataforma desde el Portal de Operaciones) y el desarrollador (encargado de la configuración), todos autenticados mediante Azure Entra ID. También se integran sistemas de terceros como fuentes de datos, el sistema de notificaciones (SendGrid) y Microsoft Dynamics 365 (CRM), que centraliza la gestión comercial.
 
@@ -133,7 +138,12 @@ Internamente, los contenedores se organizan en tres capas:
 
 El backend actúa como núcleo del sistema, gestionando consultas externas, actualizaciones en el CRM, emisión de notificaciones y administración de datos, consolidando un flujo seguro y coherente entre todos los actores.
 
+En este caso, se puede identificar como el backend concentra múltiples funciones críticas (consultas a fuentes externas, gestión de notificaciones, actualización del CRM y acceso a las bases de datos). Esta centralización lo convierte en un punto potencial de sobrecarga y vulnerabilidad. Además, aunque el modelo diferencia entre bases de datos relacional (SQL) y no relacional (Cosmos DB), ambas dependen del mismo backend y no se representa una capa intermedia de segmentación analítica. Esta ausencia deja dudas sobre la capacidad de aislar procesos de alto volumen, lo que implica riesgos de seguridad y posibles limitaciones de rendimiento en escenarios de mayor demanda.
+
 ![C2](https://github.com/MariSalas23/AREM-Wiki/blob/main/c2.drawio.png?raw=true)
+
+
+
 ![C2](https://github.com/MariSalas23/AREM-Wiki/blob/main/c2-mejora.drawio.png?raw=true)
 
 
@@ -201,6 +211,3 @@ Asegurar que la arquitectura considere la protección de activos.
 | **1** | Finalidad del Tratamiento | Se quiere migrar al nuevo entorno Snowflake, lo que puede generar ambigüedad frente al cumplimiento del principio de finalidad. | **Medio** | Actualizar la política de tratamiento de datos y los avisos de privacidad para incluir explícitamente el uso de Snowflake como entorno de análisis y asegurar que las finalidades se mantengan coherentes con las declaradas. |
 | **6** | Clasificación de Datos | Las etiquetas automáticas de Microsoft Purview no se sincronizan aún con los esquemas y tablas de Snowflake. | **Medio** | Extender las políticas de clasificación y etiquetado de Purview a Snowflake mediante la integración de APIs y conectores de descubrimiento de datos. |
 | **9** | Retención y Supresión | Las políticas de retención actuales no se han configurado nativamente en Snowflake, lo que podría afectar el cumplimiento del principio de temporalidad. | **Medio** | Implementar controles automáticos de retención y eliminación utilizando las funciones *Time Travel* y *Fail-safe* de Snowflake, alineadas con Purview. |
-
-
-
