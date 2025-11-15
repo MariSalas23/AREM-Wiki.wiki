@@ -14,6 +14,10 @@ Mostrar cómo opera la organización y qué procesos soportan los objetivos estr
 
 ![Mejora](https://github.com/MariSalas23/AREM-Wiki/blob/main/mejora-BPMN.drawio.png?raw=true)
 
+
+***
+
+
 # Vista de Información
 
 ## Objetivo
@@ -25,6 +29,10 @@ Describir qué datos son usados y cómo fluyen entre procesos y sistemas.
 ### Entidad - Relación (ERD)
 
 ![ERD](https://github.com/MariSalas23/AREM-Wiki/blob/main/ERD.drawio.png?raw=true)
+
+
+***
+
 
 # Vista de Aplicaciones
 
@@ -38,6 +46,10 @@ Mostrar qué sistemas existen, qué hacen y cómo se comunican.
 ![C2](https://github.com/MariSalas23/AREM-Wiki/blob/main/c2.drawio.png?raw=true)
 ![C2](https://github.com/MariSalas23/AREM-Wiki/blob/main/c2-mejora.drawio.png?raw=true)
 
+
+***
+
+
 # Vista de Infraestructura
 
 ## Objetivo
@@ -50,6 +62,10 @@ Ilustrar la tecnología que soporta las aplicaciones y los servicios.
 
 ![Diagrama de infraestructura](https://github.com/MariSalas23/AREM-Wiki/blob/main/infraestructura.drawio.png?raw=true)
 ![Diagrama de infraestructura](https://github.com/MariSalas23/AREM-Wiki/blob/main/infraestructura-mejora.drawio.png?raw=true)
+
+
+***
+
 
 # Vista de Seguridad
 
