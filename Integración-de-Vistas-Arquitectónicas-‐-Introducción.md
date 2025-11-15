@@ -4,8 +4,8 @@ Esta visión integrada permite entender no solo qué se transforma, sino cómo y
 
 En esta wiki se presentan de forma integrada las principales capas de la Arquitectura Empresarial desarrolladas durante el proyecto:
 
-* Capa de Negocio: Procesos clave y capacidades organizacionales.
-* Capa de Información: Objetos de información, flujos de datos y su relación con los procesos.
-* Capa de Aplicaciones: Sistemas que soportan las funciones del negocio.
-* Capa de Infraestructura: Tecnologías y plataformas que habilitan la operación.
-* Capa de Seguridad: Mecanismos de protección, control de accesos y gestión de riesgos.
+* **Capa de Negocio:** Procesos clave y capacidades organizacionales.
+* **Capa de Información:** Objetos de información, flujos de datos y su relación con los procesos.
+* **Capa de Aplicaciones:** Sistemas que soportan las funciones del negocio.
+* **Capa de Infraestructura:** Tecnologías y plataformas que habilitan la operación.
+* **Capa de Seguridad:** Mecanismos de protección, control de accesos y gestión de riesgos.
