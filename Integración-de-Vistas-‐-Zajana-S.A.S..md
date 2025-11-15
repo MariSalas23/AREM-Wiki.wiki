@@ -51,37 +51,43 @@ Describir qué datos son usados y cómo fluyen entre procesos y sistemas.
 ### Entidad - Relación (ERD)
 
 Las principales entidades de datos que gestionan la operación son:
-* Clientes: 
+
+* **Clientes: **
    * Datos de identificación: Nombres, apellidos, número de documento, fecha de nacimiento.
-* Datos de contacto: Dirección, teléfono, correo electrónico.
-* Perfil sociodemográfico: Edad, género, estado civil, nivel educativo.
-* Información laboral: Ocupación, empleador, tipo de contrato, ingresos reportados.
-* Historial crediticio: Solicitudes previas, créditos aprobados, comportamiento de pago.
-* Productos de Crédito: 
-1. Condiciones financieras.
-1. Tasas de interés.
-1. Plazos.
-1. Características de cada producto.
-* Transacciones: 
-* > Solicitudes ingresadas y su estado.
-* > Desembolsos efectuados.
-* > Pagos recibidos.
-Movimientos de cartera (cuotas pendientes, intereses, refinanciaciones).
-* Cartera:
-* > Créditos activos con su saldo.
-* > Antigüedad de la deuda.
-* > Niveles de mora.
-* Empleadores y Personas Jurídicas:
-* > Identificación de la empresa (NIT, razón social).
-* > Número de empleados registrados para aportes.
-* > Ventas reportadas.
-Estados financieros disponibles.
-* Indicadores de Riesgo:
-* > Score de Desempleo: Probabilidad de pérdida de capacidad de pago futura.
-* > Score UKAN: Probabilidad de cumplimiento de nuevas obligaciones.
-* > Score de Mantenimiento: Estabilidad financiera en los próximos 3 meses.
-* > Proyección de ingresos futuros: Estimación del rango de ingresos en 12 meses.
-* > Califica PJ: Puntaje para determinar el comportamiento futuro de las empresas a partir de la información no tradicional.
+   * Datos de contacto: Dirección, teléfono, correo electrónico.
+   * Perfil sociodemográfico: Edad, género, estado civil, nivel educativo.
+   * Información laboral: Ocupación, empleador, tipo de contrato, ingresos reportados.
+   * Historial crediticio: Solicitudes previas, créditos aprobados, comportamiento de pago.
+
+* **Productos de Crédito: **
+   * Condiciones financieras.
+   * Tasas de interés.
+   * Plazos.
+   * Características de cada producto.
+
+* **Transacciones: **
+   * Solicitudes ingresadas y su estado.
+   * Desembolsos efectuados.
+   * Pagos recibidos.
+   * Movimientos de cartera (cuotas pendientes, intereses, refinanciaciones).
+
+* **Cartera:**
+   * Créditos activos con su saldo.
+   * Antigüedad de la deuda.
+   * Niveles de mora.
+
+* **Empleadores y Personas Jurídicas:**
+   * Identificación de la empresa (NIT, razón social).
+   * Número de empleados registrados para aportes.
+   * Ventas reportadas.
+   * Estados financieros disponibles.
+
+* **Indicadores de Riesgo:**
+   * Score de Desempleo: Probabilidad de pérdida de capacidad de pago futura.
+   * Score UKAN: Probabilidad de cumplimiento de nuevas obligaciones.
+   * Score de Mantenimiento: Estabilidad financiera en los próximos 3 meses.
+   * Proyección de ingresos futuros: Estimación del rango de ingresos en 12 meses.
+   * Califica PJ: Puntaje para determinar el comportamiento futuro de las empresas a partir de la información no tradicional.
 
 ![ERD](https://github.com/MariSalas23/AREM-Wiki/blob/main/ERD.drawio.png?raw=true)
 
