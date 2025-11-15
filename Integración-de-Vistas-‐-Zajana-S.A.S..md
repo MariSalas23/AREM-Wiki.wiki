@@ -24,6 +24,8 @@ Describir qué datos son usados y cómo fluyen entre procesos y sistemas.
 
 ![ERD](https://github.com/MariSalas23/AREM-Wiki/blob/main/ERD.drawio.png?raw=true)
 
+![Flujo de datos](https://github.com/MariSalas23/AREM-Wiki/blob/main/flujo-datos.png?raw=true)
+
 # Vista de Aplicaciones
 
 ## Objetivo
@@ -32,7 +34,8 @@ Mostrar qué sistemas existen, qué hacen y cómo se comunican.
 
 ## Diagramas
 
-C4
+![C1](https://github.com/MariSalas23/AREM-Wiki/blob/main/C1.drawio.jpg?raw=true)
+![C2](https://github.com/MariSalas23/AREM-Wiki/blob/main/C2.drawio.jpeg?raw=true)
 
 # Vista de Infraestructura
 
