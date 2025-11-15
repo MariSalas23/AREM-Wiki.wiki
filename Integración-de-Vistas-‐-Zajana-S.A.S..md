@@ -101,9 +101,34 @@ Las principales entidades de datos que gestionan la operación son:
 
 Mostrar qué sistemas existen, qué hacen y cómo se comunican.
 
+## Descripción
+
+Los diagramas C1 y C2 permiten visualizar cómo la arquitectura propuesta responde a las necesidades del cliente, orientándose a generar eficiencias operativas y administrativas mediante la centralización de procesos clave. Por un lado, en el modelo C1 se destaca la conexión directa entre el Portal de operaciones, el CRM y la API de facturación, articulando la gestión de usuarios, clientes y contratos con la administración financiera. Por su parte, el modelo C2 incorpora componentes como el API Gateway, la base de datos relacional y el sistema de observabilidad, evidenciando una estandarización funcional que habilita trazabilidad, control centralizado y reducción de duplicidades, mejorando la coordinación entre áreas técnicas y de negocio.
+
+Esta arquitectura se construye bajo una serie de supuestos técnicos y normativos que garantizan su viabilidad y alineación con buenas prácticas. Se contempla el uso de autenticación vía OAuth2/OIDC con tokens JWT, trazabilidad distribuida mediante App Insights, y cumplimiento de estándares como ISO 27001 y Habeas Data cuando aplique. Se asume la disponibilidad y autorización de fuentes externas, así como la estabilidad de servicios provistos por SendGrid y Azure bajo SLA definidos. La seguridad se gestiona transversalmente con Sentinel y Defender, mientras que la gobernanza de datos se apoya en Purview. Además, se observa el uso de herramientas del ecosistema Microsoft que podrían centralizarse para optimizar costos. La arquitectura refleja también la participación de múltiples áreas en el funcionamiento del producto, subrayando la importancia de una alineación efectiva entre los equipos de producto y desarrollo.
+A continuación, se abordan en detalle los modelos C1 y C2, como parte del enfoque estructurado del modelo C4.
+
 ## Diagramas
 
+El modelo C1 muestra cómo la plataforma articula a los distintos actores y sistemas que intervienen en su operación, reflejando una integración donde confluyen procesos operativos, tecnológicos y comerciales.
+
+En el núcleo se encuentra el Portal de Operaciones, que funciona como punto de control para la gestión de clientes, usuarios y contratos. Desde allí, el operador administra la plataforma, crea registros y supervisa la operación general, asegurando coherencia en las distintas interacciones.
+Por otro lado, el cliente accede al sistema mediante una página web que actúa como interfaz de usuario. Las consultas se canalizan a través de la API de Consulta Cliente, que redirige las solicitudes hacia la API de Respuesta, encargada de consolidar la información y generar los scores finales. Este flujo se complementa con la API de Fuentes, que integra datos externos para enriquecer los resultados y ofrecer una visión más completa y confiable.
+El modelo contempla tres sistemas externos fundamentales: las fuentes de información, que aportan datos esenciales para el cálculo de scores; el sistema de notificaciones, encargado de informar a los clientes sobre eventos relevantes; y la API de Facturación, que registra el consumo de consultas y se vincula con la gestión financiera. Además, se integra Microsoft Dynamics 365 (CRM), que centraliza la relación con los clientes y garantiza la trazabilidad comercial de las interacciones. Por último, de acuerdo al diagrama se puede decir que la API de Facturación se representa como único canal para registrar consumos y habilitar la gestión financiera, lo que la convierte en un potencial cuello de botella dentro del flujo de procesos críticos.
+
 ![C1](https://github.com/MariSalas23/AREM-Wiki/blob/main/c1.drawio.png?raw=true)
+
+En el nivel externo se incluyen el cliente, el operador (que gestiona la plataforma desde el Portal de Operaciones) y el desarrollador (encargado de la configuración), todos autenticados mediante Azure Entra ID. También se integran sistemas de terceros como fuentes de datos, el sistema de notificaciones (SendGrid) y Microsoft Dynamics 365 (CRM), que centraliza la gestión comercial.
+
+Internamente, los contenedores se organizan en tres capas:
+* **Presentación**, con los Frontends de Cliente y Portal (ASP.NET MVC) y contenido estático, gestionados por Azure Traffic Manager.
+* **Integración**, mediante el API Gateway (Azure API Management), que enruta y protege las solicitudes.
+* **Persistencia**, con una base de datos relacional SQL para clientes y consultas, y Cosmos DB para transacciones en formato JSON.
+
+El backend actúa como núcleo del sistema, gestionando consultas externas, actualizaciones en el CRM, emisión de notificaciones y administración de datos, consolidando un flujo seguro y coherente entre todos los actores.
+
+En este caso, se puede identificar como el backend concentra múltiples funciones críticas (consultas a fuentes externas, gestión de notificaciones, actualización del CRM y acceso a las bases de datos). Esta centralización lo convierte en un punto potencial de sobrecarga y vulnerabilidad. Además, aunque el modelo diferencia entre bases de datos relacional (SQL) y no relacional (Cosmos DB), ambas dependen del mismo backend y no se representa una capa intermedia de segmentación analítica. Esta ausencia deja dudas sobre la capacidad de aislar procesos de alto volumen, lo que implica riesgos de seguridad y posibles limitaciones de rendimiento en escenarios de mayor demanda.
+
 ![C2](https://github.com/MariSalas23/AREM-Wiki/blob/main/c2.drawio.png?raw=true)
 ![C2](https://github.com/MariSalas23/AREM-Wiki/blob/main/c2-mejora.drawio.png?raw=true)
 
