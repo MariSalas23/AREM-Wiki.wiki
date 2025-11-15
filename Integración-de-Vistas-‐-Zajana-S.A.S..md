@@ -52,11 +52,11 @@ Describir qué datos son usados y cómo fluyen entre procesos y sistemas.
 
 Las principales entidades de datos que gestionan la operación son:
 * Clientes: 
-Datos de identificación: Nombres, apellidos, número de documento, fecha de nacimiento.
-Datos de contacto: Dirección, teléfono, correo electrónico.
-Perfil sociodemográfico: Edad, género, estado civil, nivel educativo.
-Información laboral: Ocupación, empleador, tipo de contrato, ingresos reportados.
-Historial crediticio: Solicitudes previas, créditos aprobados, comportamiento de pago.
+> * Datos de identificación: Nombres, apellidos, número de documento, fecha de nacimiento.
+> * Datos de contacto: Dirección, teléfono, correo electrónico.
+> * Perfil sociodemográfico: Edad, género, estado civil, nivel educativo.
+> * Información laboral: Ocupación, empleador, tipo de contrato, ingresos reportados.
+> * Historial crediticio: Solicitudes previas, créditos aprobados, comportamiento de pago.
 * Productos de Crédito: 
 1. Condiciones financieras.
 1. Tasas de interés.
