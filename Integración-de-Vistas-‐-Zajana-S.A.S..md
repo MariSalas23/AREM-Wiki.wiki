@@ -6,8 +6,13 @@ Mostrar cómo opera la organización y qué procesos soportan los objetivos estr
 
 ## Diagramas
 
+### BPMN de Procesos Clave
+
 ![Procesos Clave](https://github.com/MariSalas23/AREM-Wiki/blob/main/procesos-clave.drawio.png?raw=true)
-![Procesos Clave](https://github.com/MariSalas23/AREM-Wiki/blob/main/mejora-BPMN.drawio.png?raw=true)
+
+### BPMN de Migración
+
+![Mejora](https://github.com/MariSalas23/AREM-Wiki/blob/main/mejora-BPMN.drawio.png?raw=true)
 
 # Vista de Información
 
@@ -17,7 +22,7 @@ Describir qué datos son usados y cómo fluyen entre procesos y sistemas.
 
 ## Diagramas
 
-Entidad relación
+![ERD](https://github.com/MariSalas23/AREM-Wiki/blob/main/ERD.drawio.png?raw=true)
 
 # Vista de Aplicaciones
 
