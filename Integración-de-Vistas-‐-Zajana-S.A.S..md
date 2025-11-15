@@ -34,8 +34,8 @@ Mostrar qué sistemas existen, qué hacen y cómo se comunican.
 
 ## Diagramas
 
-![C1](https://github.com/MariSalas23/AREM-Wiki/blob/main/C1.drawio.jpg?raw=true)
-![C2](https://github.com/MariSalas23/AREM-Wiki/blob/main/C2.drawio.jpeg?raw=true)
+![C1](https://github.com/MariSalas23/AREM-Wiki/blob/main/C1.drawio.jpeg?raw=true)
+![C2](https://github.com/MariSalas23/AREM-Wiki/blob/main/C2.drawio.jpg?raw=true)
 
 # Vista de Infraestructura
 
@@ -45,7 +45,9 @@ Ilustrar la tecnología que soporta las aplicaciones y los servicios.
 
 ## Diagramas
 
-infra
+### Diagrama de infraestructura
+
+![Diagrama de infraestructura](https://github.com/MariSalas23/AREM-Wiki/blob/main/C1.drawio.jpeg?raw=true)
 
 # Vista de Seguridad
 
