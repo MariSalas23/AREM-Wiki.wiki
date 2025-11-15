@@ -113,10 +113,16 @@ A continuación, se abordan en detalle los modelos C1 y C2, como parte del enfoq
 El modelo C1 muestra cómo la plataforma articula a los distintos actores y sistemas que intervienen en su operación, reflejando una integración donde confluyen procesos operativos, tecnológicos y comerciales.
 
 En el núcleo se encuentra el Portal de Operaciones, que funciona como punto de control para la gestión de clientes, usuarios y contratos. Desde allí, el operador administra la plataforma, crea registros y supervisa la operación general, asegurando coherencia en las distintas interacciones.
+
 Por otro lado, el cliente accede al sistema mediante una página web que actúa como interfaz de usuario. Las consultas se canalizan a través de la API de Consulta Cliente, que redirige las solicitudes hacia la API de Respuesta, encargada de consolidar la información y generar los scores finales. Este flujo se complementa con la API de Fuentes, que integra datos externos para enriquecer los resultados y ofrecer una visión más completa y confiable.
-El modelo contempla tres sistemas externos fundamentales: las fuentes de información, que aportan datos esenciales para el cálculo de scores; el sistema de notificaciones, encargado de informar a los clientes sobre eventos relevantes; y la API de Facturación, que registra el consumo de consultas y se vincula con la gestión financiera. Además, se integra Microsoft Dynamics 365 (CRM), que centraliza la relación con los clientes y garantiza la trazabilidad comercial de las interacciones. Por último, de acuerdo al diagrama se puede decir que la API de Facturación se representa como único canal para registrar consumos y habilitar la gestión financiera, lo que la convierte en un potencial cuello de botella dentro del flujo de procesos críticos.
+
+El modelo contempla tres sistemas externos fundamentales: las fuentes de información, que aportan datos esenciales para el cálculo de scores; el sistema de notificaciones, encargado de informar a los clientes sobre eventos relevantes; y la API de Facturación, que registra el consumo de consultas y se vincula con la gestión financiera. 
+
+Además, se integra Microsoft Dynamics 365 (CRM), que centraliza la relación con los clientes y garantiza la trazabilidad comercial de las interacciones.
 
 ![C1](https://github.com/MariSalas23/AREM-Wiki/blob/main/c1.drawio.png?raw=true)
+
+El modelo C2 amplía la visión del C1 al mostrar cómo interactúan clientes, operadores y sistemas externos con los contenedores internos que soportan la operación, la lógica de negocio y el almacenamiento de datos, asegurando disponibilidad y seguridad. 
 
 En el nivel externo se incluyen el cliente, el operador (que gestiona la plataforma desde el Portal de Operaciones) y el desarrollador (encargado de la configuración), todos autenticados mediante Azure Entra ID. También se integran sistemas de terceros como fuentes de datos, el sistema de notificaciones (SendGrid) y Microsoft Dynamics 365 (CRM), que centraliza la gestión comercial.
 
@@ -126,8 +132,6 @@ Internamente, los contenedores se organizan en tres capas:
 * **Persistencia**, con una base de datos relacional SQL para clientes y consultas, y Cosmos DB para transacciones en formato JSON.
 
 El backend actúa como núcleo del sistema, gestionando consultas externas, actualizaciones en el CRM, emisión de notificaciones y administración de datos, consolidando un flujo seguro y coherente entre todos los actores.
-
-En este caso, se puede identificar como el backend concentra múltiples funciones críticas (consultas a fuentes externas, gestión de notificaciones, actualización del CRM y acceso a las bases de datos). Esta centralización lo convierte en un punto potencial de sobrecarga y vulnerabilidad. Además, aunque el modelo diferencia entre bases de datos relacional (SQL) y no relacional (Cosmos DB), ambas dependen del mismo backend y no se representa una capa intermedia de segmentación analítica. Esta ausencia deja dudas sobre la capacidad de aislar procesos de alto volumen, lo que implica riesgos de seguridad y posibles limitaciones de rendimiento en escenarios de mayor demanda.
 
 ![C2](https://github.com/MariSalas23/AREM-Wiki/blob/main/c2.drawio.png?raw=true)
 ![C2](https://github.com/MariSalas23/AREM-Wiki/blob/main/c2-mejora.drawio.png?raw=true)
