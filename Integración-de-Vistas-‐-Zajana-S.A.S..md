@@ -20,11 +20,11 @@ Mostrar cómo opera la organización y qué procesos soportan los objetivos estr
 
 Describir qué datos son usados y cómo fluyen entre procesos y sistemas.
 
-## Diagramas
+## Diagrama
+
+### Entidad - Relación (ERD)
 
 ![ERD](https://github.com/MariSalas23/AREM-Wiki/blob/main/ERD.drawio.png?raw=true)
-
-![Flujo de datos](https://github.com/MariSalas23/AREM-Wiki/blob/main/flujo-datos.png?raw=true)
 
 # Vista de Aplicaciones
 
