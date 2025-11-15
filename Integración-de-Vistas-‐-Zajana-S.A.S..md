@@ -7,6 +7,7 @@ Mostrar cómo opera la organización y qué procesos soportan los objetivos estr
 ## Diagramas
 
 ![Procesos Clave](https://github.com/MariSalas23/AREM-Wiki/blob/main/procesos-clave.drawio.png?raw=true)
+![Procesos Clave](https://github.com/MariSalas23/AREM-Wiki/blob/main/mejora-BPMN.drawio.png?raw=true)
 
 # Vista de Información
 
