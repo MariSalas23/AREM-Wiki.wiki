@@ -47,7 +47,7 @@ Ilustrar la tecnología que soporta las aplicaciones y los servicios.
 
 ### Diagrama de infraestructura
 
-![Diagrama de infraestructura](https://github.com/MariSalas23/AREM-Wiki/blob/main/infraestructura.png?raw=true)
+![Diagrama de infraestructura](https://github.com/MariSalas23/AREM-Wiki/blob/main/infraestructura.drawio.png?raw=true)
 
 # Vista de Seguridad
 
