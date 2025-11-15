@@ -1,3 +1,11 @@
+# Zajana S.A.S.
+
+El producto principal de la empresa es Macia, una solución que integra y consolida información proveniente de múltiples fuentes para generar scores analíticos que permiten evaluar empleo, desempleo, capacidad de pago, mantenimiento, cobranza, nómina, pagos de seguridad social, facturas y otros aspectos financieros relevantes. Estos scores facilitan determinar la factibilidad de que una persona cumpla con sus obligaciones crediticias y pague de manera oportuna. Por ello, los clientes objetivo son bancos, FinTech, empresas de cobranzas, constructoras, universidades y asociaciones.
+
+
+***
+
+
 # Vista de Negocio
 
 ## Objetivo
@@ -8,9 +16,23 @@ Mostrar cómo opera la organización y qué procesos soportan los objetivos estr
 
 ### BPMN de Procesos Clave
 
+**Oportunidades de negocio y definición de producto**
+
+En el primer diagrama se describe los actores clave que intervienen en la identificación de oportunidades y la definición inicial del producto. Se detallan los roles relacionados con la comunicación de necesidades, la priorización de funcionalidades y la aprobación estratégica, destacando el papel articulador entre las áreas de producto y el comité directivo.
+
+**Diseño y desarrollo de la solución**
+
+En el segundo diagrama se consolida los actores responsables de la fase de diseño y desarrollo. La tabla evidencia cómo las áreas de producto y tecnología interactúan en actividades de ajuste de requerimientos, implementación, aseguramiento de calidad y verificación arquitectónica, reflejando un esquema de colaboración orientado a la alineación técnica y de negocio.
+
+**Fuentes de información y autorización**
+
+En el tercer diagrama se documentan los actores vinculados a la validación y supervisión de fuentes de información. La tabla muestra cómo el área administrativa-financiera y el equipo de producto aseguran el cumplimiento normativo y la pertinencia de los datos, garantizando que la información externa utilizada responda a las necesidades del negocio.
+
 ![Procesos Clave](https://github.com/MariSalas23/AREM-Wiki/blob/main/procesos-clave.drawio.png?raw=true)
 
 ### BPMN de Migración
+
+El proceso actual de migración de datos a Snowflake presentó una dependencia crítica en un único perfil senior, cuya salida inesperada ocasionó retrasos significativos en la ejecución del proyecto. Esta situación evidenció una debilidad estructural en la gestión del conocimiento y la continuidad operativa. Como respuesta, se rediseñó el proceso incluyendo la asignación y capacitación de un suplente técnico, garantizando la disponibilidad de talento capacitado ante contingencias. Esta mejora fue incorporada en el modelo BPMN mediante un subproceso específico y una condición que activa la intervención del suplente en caso de ausencia del responsable principal. Con esta transformación, se espera una mayor agilidad en la ejecución, seguridad operativa al reducir la dependencia de individuos clave, y una mejor alineación con las buenas prácticas de arquitectura empresarial.
 
 ![Mejora](https://github.com/MariSalas23/AREM-Wiki/blob/main/mejora-BPMN.drawio.png?raw=true)
 
@@ -27,6 +49,39 @@ Describir qué datos son usados y cómo fluyen entre procesos y sistemas.
 ## Diagrama
 
 ### Entidad - Relación (ERD)
+
+Las principales entidades de datos que gestionan la operación son:
+* Clientes: 
+Datos de identificación: Nombres, apellidos, número de documento, fecha de nacimiento.
+Datos de contacto: Dirección, teléfono, correo electrónico.
+Perfil sociodemográfico: Edad, género, estado civil, nivel educativo.
+Información laboral: Ocupación, empleador, tipo de contrato, ingresos reportados.
+Historial crediticio: Solicitudes previas, créditos aprobados, comportamiento de pago.
+* Productos de Crédito: 
+1. Condiciones financieras.
+1. Tasas de interés.
+1. Plazos.
+1. Características de cada producto.
+* Transacciones: 
+* > Solicitudes ingresadas y su estado.
+* > Desembolsos efectuados.
+* > Pagos recibidos.
+Movimientos de cartera (cuotas pendientes, intereses, refinanciaciones).
+* Cartera:
+* > Créditos activos con su saldo.
+* > Antigüedad de la deuda.
+* > Niveles de mora.
+* Empleadores y Personas Jurídicas:
+* > Identificación de la empresa (NIT, razón social).
+* > Número de empleados registrados para aportes.
+* > Ventas reportadas.
+Estados financieros disponibles.
+* Indicadores de Riesgo:
+* > Score de Desempleo: Probabilidad de pérdida de capacidad de pago futura.
+* > Score UKAN: Probabilidad de cumplimiento de nuevas obligaciones.
+* > Score de Mantenimiento: Estabilidad financiera en los próximos 3 meses.
+* > Proyección de ingresos futuros: Estimación del rango de ingresos en 12 meses.
+* > Califica PJ: Puntaje para determinar el comportamiento futuro de las empresas a partir de la información no tradicional.
 
 ![ERD](https://github.com/MariSalas23/AREM-Wiki/blob/main/ERD.drawio.png?raw=true)
 
