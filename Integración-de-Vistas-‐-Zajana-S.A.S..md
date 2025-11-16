@@ -156,11 +156,24 @@ En este caso, se puede identificar como el backend concentra múltiples funcione
 
 Ilustrar la tecnología que soporta las aplicaciones y los servicios.
 
+## Descripción
+
+PONER AQUÍ
+
 ## Diagramas
 
 ### Diagrama de infraestructura
 
+La infraestructura muestra un entorno completo desplegado en Azure, donde las aplicaciones web están publicadas a través de Traffic Manager y Azure Front Door, con Static Web Apps como punto de acceso principal. El backend se gestiona mediante Azure API Management y Function Apps, mientras que los datos se almacenan en Azure SQL, Cosmos DB y Azure Storage, todos conectados mediante private endpoints dentro de una VNet. La arquitectura incluye servicios de integración como Dynamics 365, Logic Apps, API Connections y SendGrid, junto con un NAT Gateway para las salidas seguras. La observabilidad está soportada por Application Insights, Network Watcher, Log Analytics y Alertas. También incorpora un bloque de analítica con Synapse, Data Factory, Machine Learning y un VPN Gateway para acceder a fuentes externas. Finalmente, la seguridad y el gobierno se gestionan mediante Azure Purview, Defender for Cloud, Sentinel, Intune, Defender Endpoint y Entra ID para la administración de identidades.
+
+El siguiente diagrama muestra la arquitectura tecnológica de Zajana S.A.S. desplegada en Azure, organizada en capas que garantizan seguridad, integración, disponibilidad y análisis avanzado de datos. Este modelo muestra cómo clientes y dispositivos acceden al sistema, cómo se enrutan las solicitudes y qué mecanismos de control aseguran la continuidad operativa.
+
 ![Diagrama de infraestructura](https://github.com/MariSalas23/AREM-Wiki/blob/main/infraestructura.drawio.png?raw=true)
+
+Tras la mejora, los flujos de información se ven reforzados al estar filtrados por el firewall y canalizados a través de una VNET exclusiva para el buró. Esto significa que ahora todo el tráfico entre la capa de datos, la capa de buro y las fuentes de información externas está controlado, monitoreado y segmentado, disminuyendo la superficie de ataque y asegurando que solo se permitan comunicaciones autorizadas en los procesos de integración y análisis de datos.
+
+A largo plazo, el objetivo de la migración es pasar de utilizar Cosmos DB, SQL, ML y Synapse a una sola herramienta llamada Snowflake. Esta es una plataforma de almacenamiento y análisis de datos en la nube que funciona como un Data Warehouse moderno. Entonces, es una solución eficiente para centralizar, procesar y analizar grandes volúmenes de información. Esto, permite la fusión de las capas de datos y buro en una sola, como se ve en la siguiente figura.
+
 ![Diagrama de infraestructura](https://github.com/MariSalas23/AREM-Wiki/blob/main/infraestructura-mejora.drawio.png?raw=true)
 
 
