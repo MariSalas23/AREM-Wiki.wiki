@@ -12,6 +12,10 @@ En esta wiki se presentan de forma integrada las principales capas de la Arquite
 * **Capa de Infraestructura:** Tecnologías y plataformas que habilitan la operación.
 * **Capa de Seguridad:** Mecanismos de protección, control de accesos y gestión de riesgos.
 
+
+***
+
+
 # Zajana S.A.S.
 
 El producto principal de la empresa es Macia, una solución que integra y consolida información proveniente de múltiples fuentes para generar scores analíticos que permiten evaluar empleo, desempleo, capacidad de pago, mantenimiento, cobranza, nómina, pagos de seguridad social, facturas y otros aspectos financieros relevantes. Estos scores facilitan determinar la factibilidad de que una persona cumpla con sus obligaciones crediticias y pague de manera oportuna. Por ello, los clientes objetivo son bancos, FinTech, empresas de cobranzas, constructoras, universidades y asociaciones.
