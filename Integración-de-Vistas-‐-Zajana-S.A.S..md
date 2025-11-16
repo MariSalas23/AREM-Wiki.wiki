@@ -127,16 +127,9 @@ En la parte central y baja del diagrama se encuentran los sistemas que permiten 
 
 ![C1](https://github.com/MariSalas23/AREM-Wiki/blob/main/c1.drawio.png?raw=true)
 
-En el nivel externo se incluyen el cliente, el operador (que gestiona la plataforma desde el Portal de Operaciones) y el desarrollador (encargado de la configuración), todos autenticados mediante Azure Entra ID. También se integran sistemas de terceros como fuentes de datos, el sistema de notificaciones (SendGrid) y Microsoft Dynamics 365 (CRM), que centraliza la gestión comercial.
+El diagrama de contenedores presenta cómo se estructura el sistema Macia dentro de su arquitectura tecnológica, mostrando la interacción entre usuarios, servicios externos y los contenedores internos que ejecutan las funcionalidades principales. En la capa de acceso, tanto el Cliente como el Operador ingresan al sistema a través de interfaces web separadas: el Frontend Cliente y el Frontend del portal de operaciones, ambos entregados mediante contenido estático y distribuidos globalmente por un Balanceador de carga. El acceso está protegido por Azure Entra ID, que gestiona autenticación y permisos para operadores y desarrolladores. Estas interfaces consumen APIs a través del API Gateway, que aplica control de acceso, autenticación, throttling y enrutamiento de solicitudes.
 
-Internamente, los contenedores se organizan en tres capas:
-* **Presentación**, con los Frontends de Cliente y Portal (ASP.NET MVC) y contenido estático, gestionados por Azure Traffic Manager.
-* **Integración**, mediante el API Gateway (Azure API Management), que enruta y protege las solicitudes.
-* **Persistencia**, con una base de datos relacional SQL para clientes y consultas, y Cosmos DB para transacciones en formato JSON.
-
-El backend actúa como núcleo del sistema, gestionando consultas externas, actualizaciones en el CRM, emisión de notificaciones y administración de datos, consolidando un flujo seguro y coherente entre todos los actores.
-
-En este caso, se puede identificar como el backend concentra múltiples funciones críticas (consultas a fuentes externas, gestión de notificaciones, actualización del CRM y acceso a las bases de datos). Esta centralización lo convierte en un punto potencial de sobrecarga y vulnerabilidad. Además, aunque el modelo diferencia entre bases de datos relacional (SQL) y no relacional (Cosmos DB), ambas dependen del mismo backend y no se representa una capa intermedia de segmentación analítica. Esta ausencia deja dudas sobre la capacidad de aislar procesos de alto volumen, lo que implica riesgos de seguridad y posibles limitaciones de rendimiento en escenarios de mayor demanda.
+En el núcleo del sistema se encuentra el contenedor de Backend, responsable de procesar la lógica de negocio, consultar fuentes externas y consolidar información. Este backend accede a dos repositorios de datos: una Base de datos relacional para almacenar información estructurada y una Base de datos no relacional (Cosmos DB) para guardar resultados detallados en formato flexible. El sistema se integra con servicios como Microsoft Dynamics 365 para obtener información de clientes y operaciones relevantes, así como con un Sistema de notificaciones que entrega correos y alertas a los usuarios. Finalmente, el diagrama muestra cómo estos elementos componen el sistema Macia, dejando ver claramente el flujo de solicitudes, la interacción entre contenedores y la relación con servicios externos que permiten la operación completa del producto.
 
 ![C2](https://github.com/MariSalas23/AREM-Wiki/blob/main/c2.drawio.png?raw=true)
 
