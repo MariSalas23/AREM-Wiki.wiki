@@ -133,7 +133,9 @@ En el núcleo del sistema se encuentra el contenedor de Backend, responsable de 
 
 ![C2](https://github.com/MariSalas23/AREM-Wiki/blob/main/c2.drawio.png?raw=true)
 
+El siguiente diagrama de contenedores representa la arquitectura del sistema Macia después de la migración exitosa hacia Snowflake, mostrando cómo el producto consolida ahora sus operaciones analíticas y de almacenamiento en una plataforma unificada. Los usuarios internos, como el Operador y el Desarrollador, acceden al sistema mediante autenticación gestionada por Azure Entra ID, mientras el Cliente interactúa a través del Frontend dedicado. Tanto el Frontend Cliente como el Frontend del portal de operaciones se entregan mediante contenido estático y balanceo de carga, asegurando disponibilidad y rendimiento en las interfaces web del sistema.
 
+En el núcleo de la solución, el API Gateway continúa actuando como punto central de exposición y protección de las APIs, aplicando autenticación, control de acceso y enrutamiento hacia el Backend, que ejecuta la lógica de negocio y se comunica con servicios externos como las Fuentes de información y Microsoft Dynamics 365. La principal diferencia de esta versión es la incorporación de Snowflake como contenedor de datos unificado, donde se centraliza el almacenamiento, el procesamiento analítico y la preparación de información para reportes y modelos avanzados. Desde este servicio se gestionan las consultas y la persistencia de resultados que alimentan el sistema. Finalmente, el flujo se complementa con el Sistema de notificaciones, encargado de enviar alertas y mensajes a los clientes, cerrando el ciclo operativo del producto Macia bajo su nueva arquitectura optimizada.
 
 ![C2](https://github.com/MariSalas23/AREM-Wiki/blob/main/c2-mejora.drawio.png?raw=true)
 
