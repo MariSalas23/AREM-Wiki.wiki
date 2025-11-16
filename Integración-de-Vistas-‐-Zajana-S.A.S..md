@@ -158,7 +158,9 @@ Ilustrar la tecnología que soporta las aplicaciones y los servicios.
 
 ## Descripción
 
-PONER AQUÍ
+La vista de infraestructura describe la tecnología que soporta las aplicaciones, los servicios y los procesos centrales de Zajana S.A.S. Esta vista muestra cómo los distintos componentes en la nube de Azure trabajan de manera integrada para garantizar disponibilidad, seguridad, procesamiento de datos y conectividad con plataformas externas. Incluye elementos de publicación web, backend, almacenamiento, integración, analítica, monitoreo y seguridad, los cuales permiten que la operación funcione de forma estable, escalable y controlada.
+
+El diagrama de infraestructura representa gráficamente esta arquitectura tecnológica, visualizando cómo fluye la información entre las aplicaciones, los servicios de integración, las bases de datos, los componentes analíticos y las herramientas de seguridad. Esta representación facilita comprender cómo se conectan los servicios y cómo se garantiza la operación segura y eficiente del sistema.
 
 ## Diagramas
 
@@ -186,9 +188,17 @@ A largo plazo, el objetivo de la migración es pasar de utilizar Cosmos DB, SQL,
 
 Asegurar que la arquitectura considere la protección de activos.
 
+## Descripción
+
+La vista de seguridad describe los controles, servicios y mecanismos que protegen los activos críticos de la arquitectura, garantizando confidencialidad, integridad, disponibilidad y trazabilidad. Esta vista muestra cómo la organización gestiona identidades, protege datos, monitorea eventos y aplica controles perimetrales para mitigar riesgos asociados al acceso no autorizado, a la exposición de información y a posibles vulnerabilidades dentro del ecosistema tecnológico. A través de herramientas como Defender for Cloud, Sentinel, Intune, autenticación multifactor y cifrado en tránsito y en reposo, la arquitectura asegura que los flujos de información y las operaciones de Zajana S.A.S. se mantengan protegidas bajo principios de seguridad por capas.
+
+El diagrama de seguridad se complementa con el análisis STRIDE, un modelo que permite identificar amenazas como suplantación, manipulación de datos, repudio, divulgación de información, denegación de servicio y elevación de privilegios. Junto con esto, el checklist normativo evalúa el cumplimiento de leyes como la Ley 1581 de 2012, la Ley 1266 de 2008, el Decreto 1377 de 2013 y estándares como ISO 27001, verificando trazabilidad, finalidad del tratamiento, protección de datos sensibles, retención y auditoría. En conjunto, estos dos instrumentos permiten mapear riesgos, validar controles existentes y asegurar que la arquitectura opere conforme a las obligaciones legales y regulatorias aplicables al manejo de datos personales y financieros.
+
 ## Tablas
 
 ### STRIDE
+
+La seguridad en Zajana se basa en una arquitectura desplegada sobre Microsoft Azure que combina controles de identidad, protección de datos y monitoreo continuo. El acceso a la plataforma se asegura mediante autenticación multifactor (MFA) con Microsoft Authenticator y validación de tokens JWT gestionados por Entra ID, lo que garantiza que solo usuarios legítimos puedan interactuar con los sistemas. Los flujos de información están protegidos a través de Azure Front Door y Azure Firewall, que filtran y balancean el tráfico, mientras que Azure API Management (APIM) controla la exposición de servicios con validación de claims y limitación de solicitudes. Los datos sensibles se almacenan en Cosmos DB, SQL Database y Azure Storage, todos con cifrado en reposo y accesibles únicamente mediante Private Endpoints, reduciendo el riesgo de exposición pública. La capa de seguridad se refuerza con Defender for Cloud e Intune, que vigilan la integridad de dispositivos y aplicaciones, y con Azure Sentinel, que centraliza la correlación de eventos y alertas de seguridad.
 
 | Nombre del elemento        | Tipo                       | Descripción                                                                 | Proveedor       |
 |-----------------------------|----------------------------|-----------------------------------------------------------------------------|-------------------|
@@ -206,6 +216,8 @@ Asegurar que la arquitectura considere la protección de activos.
 | Azure Sentinel              | Servicio de monitoreo      | Correlaciona eventos de seguridad y genera alertas de incidentes. | Azure    |
 
 ### Checklist-Normativa
+
+Zajana SAS presenta un cumplimiento alto en materia de seguridad de la información y protección de datos personales. Sin embargo, la migración hacia Snowflake requiere ciertos ajustes para mantener la coherencia normativa y técnica del sistema. Se recomienda actualizar las políticas de tratamiento de datos y los avisos de privacidad, incorporando explícitamente el uso de Snowflake como nuevo entorno analítico, garantizando que las finalidades declaradas se mantengan sin alteración. Asimismo, se sugiere sincronizar las etiquetas automáticas de clasificación de Microsoft Purview con los esquemas y tablas de Snowflake, asegurando la consistencia en la gestión de datos personales y financieros. Finalmente, es importante configurar las políticas de retención y supresión de datos directamente en Snowflake, de modo que se mantenga el cumplimiento del principio de temporalidad y la alineación con las políticas de Purview. Con estas acciones, Zajana consolidará un entorno de datos unificado, seguro y totalmente conforme con las exigencias de la Superintendencia Financiera de Colombia y las leyes 1266 y 1581 de 2012.
 
 | Nº | Categoría | Criterio de Cumplimiento | Nivel de Cumplimiento | Evidencia / Justificación | Recomendación |
 |----|------------|---------------------------|------------------------|---------------------------|---------------------------|
